@@ -31,7 +31,7 @@ spec:
 
       containers:
         - name: frontend
-          image: nesco52/appgestion-frontend:sha-419e9b5
+          image: nesco52/appgestion-frontend:sha-7cf3995
           imagePullPolicy: IfNotPresent
 
           securityContext:
