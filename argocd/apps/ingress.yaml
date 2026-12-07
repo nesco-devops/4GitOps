@@ -1,0 +1,102 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  creationTimestamp: "2026-10-19T12:52:14Z"
+  generation: 5660
+  name: ingress
+  namespace: argocd
+  resourceVersion: "2191783"
+  uid: de6ee3c4-1add-44fe-90e6-9309a5aa0236
+spec:
+  destination:
+    namespace: appgestion
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: ingress
+    repoURL: https://github.com/nesco-devops/4GitOps.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-10-19T12:52:28Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-10-19T12:52:27Z"
+    deployedAt: "2026-10-19T12:52:27Z"
+    id: 0
+    initiatedBy:
+      username: admin
+    revision: 45046aa64c72c6a14126f8f2d50920047d6b71d9
+    source:
+      path: ingress
+      repoURL: https://github.com/nesco-devops/4GitOps.git
+      targetRevision: HEAD
+  operationState:
+    finishedAt: "2026-10-19T12:52:27Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        username: admin
+      retry: {}
+      sync:
+        revision: 45046aa64c72c6a14126f8f2d50920047d6b71d9
+        source:
+          path: ingress
+          repoURL: https://github.com/nesco-devops/4GitOps.git
+          targetRevision: HEAD
+        syncOptions:
+        - CreateNamespace=true
+        syncStrategy:
+          hook: {}
+    phase: Succeeded
+    startedAt: "2026-10-19T12:52:27Z"
+    syncResult:
+      resources:
+      - group: networking.k8s.io
+        hookPhase: Running
+        kind: Ingress
+        message: ingress.networking.k8s.io/appgestion created
+        name: appgestion
+        namespace: appgestion
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: 45046aa64c72c6a14126f8f2d50920047d6b71d9
+      source:
+        path: ingress
+        repoURL: https://github.com/nesco-devops/4GitOps.git
+        targetRevision: HEAD
+  reconciledAt: "2026-12-07T14:06:04Z"
+  resourceHealthSource: appTree
+  resources:
+  - group: networking.k8s.io
+    kind: Ingress
+    name: appgestion
+    namespace: appgestion
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Kustomize
+  summary:
+    externalURLs:
+    - http://localhost/
+    - http://localhost/api
+  sync:
+    comparedTo:
+      destination:
+        namespace: appgestion
+        server: https://kubernetes.default.svc
+      source:
+        path: ingress
+        repoURL: https://github.com/nesco-devops/4GitOps.git
+        targetRevision: HEAD
+    revision: e13fd42e72d43292ea38243555f6701e4eaf52e8
+    status: Synced

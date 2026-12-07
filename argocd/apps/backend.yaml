@@ -1,0 +1,115 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  creationTimestamp: "2026-10-19T12:42:48Z"
+  generation: 5637
+  name: backend
+  namespace: argocd
+  resourceVersion: "2191552"
+  uid: b8ecdd1a-eb5b-4272-8493-cf6e44fcfbd2
+spec:
+  destination:
+    namespace: appgestion
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: backend
+    repoURL: https://github.com/nesco-devops/4GitOps.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-11-19T05:32:54Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-10-19T12:43:06Z"
+    deployedAt: "2026-10-19T12:43:06Z"
+    id: 0
+    initiatedBy:
+      username: admin
+    revision: 45046aa64c72c6a14126f8f2d50920047d6b71d9
+    source:
+      path: backend
+      repoURL: https://github.com/nesco-devops/4GitOps.git
+      targetRevision: HEAD
+  operationState:
+    finishedAt: "2026-10-19T12:43:06Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        username: admin
+      retry: {}
+      sync:
+        revision: 45046aa64c72c6a14126f8f2d50920047d6b71d9
+        source:
+          path: backend
+          repoURL: https://github.com/nesco-devops/4GitOps.git
+          targetRevision: HEAD
+        syncOptions:
+        - CreateNamespace=true
+        syncStrategy:
+          hook: {}
+    phase: Succeeded
+    startedAt: "2026-10-19T12:43:06Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/backend-service created
+        name: backend-service
+        namespace: appgestion
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - nesco52/appgestion-backend:sha-7949147
+        kind: Deployment
+        message: deployment.apps/backend created
+        name: backend
+        namespace: appgestion
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: 45046aa64c72c6a14126f8f2d50920047d6b71d9
+      source:
+        path: backend
+        repoURL: https://github.com/nesco-devops/4GitOps.git
+        targetRevision: HEAD
+  reconciledAt: "2026-12-07T14:03:59Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: Service
+    name: backend-service
+    namespace: appgestion
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: backend
+    namespace: appgestion
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Kustomize
+  summary:
+    images:
+    - nesco52/appgestion-backend:sha-7949147
+  sync:
+    comparedTo:
+      destination:
+        namespace: appgestion
+        server: https://kubernetes.default.svc
+      source:
+        path: backend
+        repoURL: https://github.com/nesco-devops/4GitOps.git
+        targetRevision: HEAD
+    revision: e13fd42e72d43292ea38243555f6701e4eaf52e8
+    status: Synced
