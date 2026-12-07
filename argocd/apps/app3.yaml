@@ -1,0 +1,141 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    argocd.argoproj.io/hydrate: normal
+  creationTimestamp: "2026-10-19T08:49:27Z"
+  generation: 5766
+  name: app3
+  namespace: argocd
+  resourceVersion: "2191550"
+  uid: 5bf39d76-b815-4e71-a466-33dfdc3df557
+spec:
+  destination:
+    namespace: appgestion
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: app3
+    repoURL: https://github.com/nesco-devops/4GitOps.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - Replace=true
+    - CreateNamespace=true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-10-21T12:30:53Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-10-19T09:25:58Z"
+    deployedAt: "2026-10-19T09:25:58Z"
+    id: 0
+    initiatedBy:
+      username: admin
+    revision: c1fca8b93f089704741fc357afe2e44415008ca4
+    source:
+      path: app3
+      repoURL: https://github.com/nesco-devops/4GitOps.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-10-19T11:59:22Z"
+    deployedAt: "2026-10-19T11:59:22Z"
+    id: 1
+    initiatedBy:
+      automated: true
+    revision: 99d9ef748c929f77e55251596e97b2d22e137c70
+    source:
+      path: app3
+      repoURL: https://github.com/nesco-devops/4GitOps.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-10-21T12:30:32Z"
+    deployedAt: "2026-10-21T12:30:32Z"
+    id: 2
+    initiatedBy:
+      automated: true
+    revision: e13fd42e72d43292ea38243555f6701e4eaf52e8
+    source:
+      path: app3
+      repoURL: https://github.com/nesco-devops/4GitOps.git
+      targetRevision: HEAD
+  operationState:
+    finishedAt: "2026-10-21T12:30:32Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        prune: true
+        revision: e13fd42e72d43292ea38243555f6701e4eaf52e8
+        source:
+          path: app3
+          repoURL: https://github.com/nesco-devops/4GitOps.git
+          targetRevision: HEAD
+        syncOptions:
+        - Replace=true
+        - CreateNamespace=true
+    phase: Succeeded
+    startedAt: "2026-10-21T12:30:32Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/app3 replaced
+        name: app3
+        namespace: appgestion
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - nesco52/app3:sha-2296713
+        kind: Deployment
+        message: deployment.apps/app3 replaced
+        name: app3
+        namespace: appgestion
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: e13fd42e72d43292ea38243555f6701e4eaf52e8
+      source:
+        path: app3
+        repoURL: https://github.com/nesco-devops/4GitOps.git
+        targetRevision: HEAD
+  reconciledAt: "2026-12-07T14:03:56Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: Service
+    name: app3
+    namespace: appgestion
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: app3
+    namespace: appgestion
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceType: Kustomize
+  summary:
+    images:
+    - nesco52/app3:sha-2296713
+  sync:
+    comparedTo:
+      destination:
+        namespace: appgestion
+        server: https://kubernetes.default.svc
+      source:
+        path: app3
+        repoURL: https://github.com/nesco-devops/4GitOps.git
+        targetRevision: HEAD
+    revision: e13fd42e72d43292ea38243555f6701e4eaf52e8
+    status: Synced
