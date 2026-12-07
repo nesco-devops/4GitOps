@@ -25,7 +25,7 @@ spec:
 
       containers:
         - name: app3
-          image: nesco52/app3:sha-2296713
+          image: nesco52/app3:sha-6113d1a
 
           securityContext:
             allowPrivilegeEscalation: false
